@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Purvi ❤️</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffeef8, #f8e8ff, #fff0e6, #f0f8ff);
+            min-height: 100vh;
+        }
+        
+        /* Opening Animation Styles */
+        .opening-sequence {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        
+        .cake-instruction {
+            color: white;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            text-align: center;
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out 3s forwards;
+        }
+        
+        .cake-container {
+            position: relative;
+            animation: slideUp 2s ease-out 1s forwards;
+            opacity: 0;
+            transform: translateY(100px);
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .cake-container:hover {
+            transform: translateY(0) scale(1.05);
+        }
+        
+        .cake {
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(45deg, #ff9a9e, #fecfef);
+            border-radius: 20px 20px 40px 40px;
+            position: relative;
+            box-shadow: 0 20px 40px rgba(255, 154, 158, 0.3);
+        }
+        
+        .cake-layer {
+            width: 180px;
+            height: 40px;
+            background: linear-gradient(45deg, #ffecd2, #fcb69f);
+            border-radius: 20px;
+            position: absolute;
+            top: -20px;
+            left: 10px;
+            box-shadow: 0 10px 20px rgba(252, 182, 159, 0.3);
+        }
+        
+        .candle {
+            width: 6px;
+            height: 30px;
+            background: #ffeb3b;
+            position: absolute;
+            top: -50px;
+            border-radius: 3px;
+        }
+        
+        .candle:nth-child(1) { left: 60px; }
+        .candle:nth-child(2) { left: 80px; }
+        .candle:nth-child(3) { left: 100px; }
+        .candle:nth-child(4) { left: 120px; }
+        
+        .flame {
+            width: 8px;
+            height: 12px;
+            background: radial-gradient(circle, #ff6b35, #f7931e);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            position: absolute;
+            top: -12px;
+            left: -1px;
+            animation: flicker 0.5s ease-in-out infinite alternate;
+            transition: all 0.5s ease;
+        }
+        
+        .flame.blown {
+            opacity: 0;
+            transform: scale(0) translateY(-20px);
+        }
+        
+        .smoke {
+            position: absolute;
+            top: -12px;
+            left: 2px;
+            width: 4px;
+            height: 20px;
+            background: rgba(200, 200, 200, 0.6);
+            border-radius: 50%;
+            opacity: 0;
+            animation: smokeRise 2s ease-out forwards;
+        }
+        
+        .characters-container {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: fadeIn 1s ease-in-out 5s forwards;
+        }
+        
+        .character {
+            width: 80px;
+            height: 120px;
+            position: absolute;
+            border-radius: 50% 50% 0 0;
+        }
+        
+        .mihir {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            left: -50px;
+            animation: moveToCenter 2s ease-in-out 6s forwards;
+        }
+        
+        .purvi {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            right: -50px;
+            animation: moveToCenter 2s ease-in-out 6s forwards;
+        }
+        
+        .character::before {
+            content: '';
+            width: 30px;
+            height: 30px;
+            background: #ffeaa7;
+            border-radius: 50%;
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .heart-explosion {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0;
+            animation: heartBurst 2s ease-out 9s forwards;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6b9d;
+            transform: rotate(45deg);
+            animation: floatUp 3s ease-out infinite;
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background: #ff6b9d;
+            border-radius: 50%;
+        }
+        
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+        
+        .heart::after {
+            top: 0;
+            left: -10px;
+        }
+        
+        /* Birthday Message Styles */
+        .birthday-message {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: linear-gradient(135deg, #ff69b4, #ff1493, #dc143c, #b22222);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 1500;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .birthday-text {
+            text-align: center;
+            color: white;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .birthday-title {
+            font-size: 4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .birthday-subtitle {
+            font-size: 2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+        
+        .continue-btn {
+            background: linear-gradient(45deg, #fff, #f8f9fa);
+            color: #ff1493;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+        
+        .continue-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+
+        
+        /* Main Website Styles */
+        .main-website {
+            opacity: 0;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+            display: none;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b9d;
+            animation: floatHeart 6s ease-in-out infinite;
+        }
+        
+        .balloon {
+            position: absolute;
+            width: 40px;
+            height: 50px;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: floatBalloon 4s ease-in-out infinite;
+        }
+        
+        .balloon-1 { background: #ff6b9d; top: 20%; left: 10%; animation-delay: 0s; }
+        .balloon-2 { background: #4ecdc4; top: 30%; right: 15%; animation-delay: 1s; }
+        .balloon-3 { background: #45b7d1; top: 60%; left: 5%; animation-delay: 2s; }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 80px 20px;
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.3), rgba(221, 160, 221, 0.3));
+            border-radius: 30px;
+            margin: 20px 0;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 20px 40px rgba(255, 182, 193, 0.2);
+        }
+        
+        .hero-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b9d, #4ecdc4, #45b7d1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .fireworks {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            animation: fireworksBurst 3s ease-in-out infinite;
+        }
+        
+        .love-letter {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 240, 245, 0.9));
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+        }
+        
+        .letter-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .letter-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #495057;
+            text-align: center;
+            font-style: italic;
+        }
+        
+        .memories-section {
+            background: linear-gradient(135deg, rgba(240, 248, 255, 0.8), rgba(255, 240, 245, 0.8));
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .section-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d63384;
+            margin-bottom: 30px;
+        }
+        
+        .photo-frames {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+        
+        .carousel-container {
+            position: relative;
+            max-width: 700px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 25px;
+            padding: 30px;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .carousel-wrapper {
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+        
+        .carousel-slide {
+            display: none;
+            animation: slideIn 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .carousel-slide.active {
+            display: block;
+        }
+        
+        .memory-card {
+            background: linear-gradient(135deg, #ff6b9d, #4ecdc4, #45b7d1);
+            padding: 50px 40px;
+            text-align: center;
+            color: white;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .memory-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1), transparent);
+            border-radius: 20px;
+            pointer-events: none;
+        }
+        
+        .memory-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: shimmer 3s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        .memory-icon {
+            font-size: 5rem;
+            margin-bottom: 25px;
+            text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+            animation: iconFloat 3s ease-in-out infinite;
+            z-index: 2;
+            position: relative;
+        }
+        
+        .memory-card h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(255, 255, 255, 0.3);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .memory-card p {
+            font-style: italic;
+            font-size: 1.2rem;
+            opacity: 0.95;
+            line-height: 1.6;
+            max-width: 400px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+            z-index: 2;
+            position: relative;
+        }
+        
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: linear-gradient(135deg, #ff6b9d, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 18px 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.4rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 15;
+            box-shadow: 0 15px 30px rgba(255, 107, 157, 0.4);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+        }
+        
+        .carousel-btn:hover {
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.6);
+            border-color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .carousel-btn:active {
+            transform: translateY(-50%) scale(0.95);
+        }
+        
+        .prev-btn {
+            left: -25px;
+        }
+        
+        .next-btn {
+            right: -25px;
+        }
+        
+        .carousel-dots {
+            text-align: center;
+            margin-top: 25px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .dot {
+            height: 18px;
+            width: 18px;
+            margin: 0 8px;
+            background: linear-gradient(135deg, rgba(255, 107, 157, 0.4), rgba(78, 205, 196, 0.4));
+            border-radius: 50%;
+            display: inline-block;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .dot.active {
+            background: linear-gradient(135deg, #ff6b9d, #4ecdc4);
+            transform: scale(1.3);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 8px 20px rgba(255, 107, 157, 0.4);
+        }
+        
+        .dot:hover {
+            background: linear-gradient(135deg, #ff6b9d, #4ecdc4);
+            transform: scale(1.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Timeline Styles */
+        .timeline-container {
+            position: relative;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px 0;
+        }
+        
+        .timeline-line {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 4px;
+            background: linear-gradient(180deg, #ff6b9d, #4ecdc4, #45b7d1);
+            transform: translateX(-50%);
+            border-radius: 2px;
+            box-shadow: 0 0 20px rgba(255, 107, 157, 0.3);
+        }
+        
+        .timeline-item {
+            position: relative;
+            margin: 40px 0;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        
+        .timeline-item:hover {
+            transform: scale(1.02);
+        }
+        
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 20px;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #ff6b9d, #4ecdc4);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            z-index: 10;
+            box-shadow: 0 10px 30px rgba(255, 107, 157, 0.4);
+            border: 4px solid white;
+            transition: all 0.4s ease;
+        }
+        
+        .timeline-item:hover .timeline-dot {
+            transform: translateX(-50%) scale(1.2);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.6);
+        }
+        
+        .timeline-content {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 240, 245, 0.95));
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+            width: 45%;
+            transition: all 0.4s ease;
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: 55%;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: 55%;
+        }
+        
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 30px;
+            width: 0;
+            height: 0;
+            border: 15px solid transparent;
+        }
+        
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -30px;
+            border-left-color: rgba(255, 182, 193, 0.3);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -30px;
+            border-right-color: rgba(255, 182, 193, 0.3);
+        }
+        
+        .timeline-date {
+            font-size: 0.9rem;
+            color: #ff6b9d;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-content h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #d63384;
+            margin-bottom: 15px;
+        }
+        
+        .timeline-preview {
+            color: #6c757d;
+            font-style: italic;
+            margin-bottom: 10px;
+        }
+        
+        .timeline-full-story {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 2px solid rgba(255, 182, 193, 0.3);
+            animation: fadeIn 0.6s ease-out;
+        }
+        
+        .timeline-full-story p {
+            color: #495057;
+            line-height: 1.7;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        
+        .story-hearts {
+            text-align: center;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .timeline-completion {
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 40px;
+            border-radius: 25px;
+            margin-top: 50px;
+            animation: fadeIn 1s ease-out;
+        }
+        
+        .completion-message h3 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .completion-message p {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+        }
+        
+        .celebration-hearts {
+            font-size: 2rem;
+            animation: rainbow 3s ease-in-out infinite;
+        }
+        
+        /* Mobile Timeline Styles */
+        @media (max-width: 768px) {
+            .timeline-line {
+                left: 30px;
+            }
+            
+            .timeline-dot {
+                left: 30px;
+                width: 50px;
+                height: 50px;
+                font-size: 1.2rem;
+            }
+            
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 80px !important;
+                margin-right: 0 !important;
+            }
+            
+            .timeline-content::before {
+                left: -30px !important;
+                right: auto !important;
+                border-right-color: rgba(255, 182, 193, 0.3) !important;
+                border-left-color: transparent !important;
+            }
+        }
+        
+        .special-buttons-section {
+            background: linear-gradient(135deg, rgba(240, 248, 255, 0.8), rgba(255, 240, 245, 0.8));
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .special-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            padding: 25px 20px;
+            border-radius: 20px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .special-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .special-btn:hover::before {
+            left: 100%;
+        }
+        
+        .special-btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+        
+        .btn-icon {
+            font-size: 2rem;
+        }
+        
+        .btn-text {
+            font-weight: 500;
+            font-size: 1rem;
+        }
+        
+        .love-btn { background: linear-gradient(135deg, #ff6b9d, #f093fb); }
+        .promise-btn { background: linear-gradient(135deg, #4ecdc4, #44a08d); }
+        .future-btn { background: linear-gradient(135deg, #ffecd2, #fcb69f); color: #333; }
+        .marriage-btn { background: linear-gradient(135deg, #a8edea, #fed6e3); color: #333; }
+        .playlist-btn { background: linear-gradient(135deg, #d299c2, #fef9d7); color: #333; }
+        .surprise-btn { background: linear-gradient(135deg, #89f7fe, #66a6ff); }
+
+        .cards-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+        
+        .birthday-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            padding: 30px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+        
+        .birthday-card:hover {
+            transform: rotateY(10deg) scale(1.05);
+        }
+        
+        .card-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .countdown-section {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.2), rgba(221, 160, 221, 0.2));
+            padding: 40px;
+            border-radius: 20px;
+            margin: 40px 0;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+        
+        .countdown-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+        
+        .time-box {
+            background: linear-gradient(45deg, #ff6b9d, #4ecdc4);
+            padding: 20px;
+            border-radius: 15px;
+            color: white;
+            min-width: 80px;
+            box-shadow: 0 10px 20px rgba(255, 107, 157, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+        
+        .time-number {
+            font-size: 2rem;
+            font-weight: bold;
+            font-family: 'Dancing Script', cursive;
+        }
+        
+        .time-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            opacity: 0.9;
+        }
+
+        .final-surprise {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+            border-radius: 30px;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .surprise-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #f5576c);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: rainbow 3s ease-in-out infinite;
+        }
+        
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: linear-gradient(45deg, #ff6b9d, #4ecdc4);
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 100;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .music-control:hover {
+            transform: scale(1.1);
+        }
+        
+        /* Animations */
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-2deg); }
+            50% { transform: scale(1.1) rotate(2deg); }
+        }
+        
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+        
+        @keyframes moveToCenter {
+            to {
+                left: 20px;
+                right: 20px;
+            }
+        }
+        
+        @keyframes heartBurst {
+            0% { opacity: 0; transform: translate(-50%, -50%) scale(0); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(2); }
+        }
+        
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+        
+        @keyframes websiteFadeIn {
+            to { opacity: 1; }
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        @keyframes floatHeart {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+        
+        @keyframes floatBalloon {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+        
+        @keyframes glow {
+            0% { text-shadow: 0 0 20px rgba(255, 107, 157, 0.5); }
+            100% { text-shadow: 0 0 30px rgba(255, 107, 157, 0.8), 0 0 40px rgba(78, 205, 196, 0.5); }
+        }
+        
+        @keyframes fireworksBurst {
+            0% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.2); }
+            100% { transform: translateX(-50%) scale(1); }
+        }
+        
+        @keyframes rainbow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+        
+        @keyframes floatUp {
+            0% { transform: translateY(0px) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-100px) rotate(45deg); opacity: 0; }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        
+        @keyframes smokeRise {
+            0% { 
+                opacity: 0.6; 
+                transform: translateY(0) scale(1); 
+            }
+            100% { 
+                opacity: 0; 
+                transform: translateY(-30px) scale(1.5); 
+            }
+        }
+        
+        @keyframes matchPulse {
+            0% { transform: scale(1.1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1.1); }
+        }
+        
+        @keyframes shimmer {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(5px);
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        .modal-content {
+            position: relative;
+            margin: 5% auto;
+            padding: 0;
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            animation: slideUp 0.3s ease-out;
+        }
+        
+        .marriage-card {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            border: 3px solid #d4af37;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+        
+        .marriage-card-inner {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .card-header {
+            margin-bottom: 30px;
+        }
+        
+        .rings {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .marriage-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #d4af37;
+            margin-bottom: 15px;
+        }
+        
+        .decorative-line {
+            width: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #d4af37, transparent);
+            margin: 0 auto;
+        }
+        
+        .invitation-text {
+            font-style: italic;
+            color: #6c757d;
+            margin-bottom: 20px;
+        }
+        
+        .couple-names {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .groom-name, .bride-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #d63384;
+        }
+        
+        .wedding-symbol {
+            font-size: 2rem;
+        }
+        
+        .wedding-text {
+            color: #495057;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .wedding-details {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+        
+        .detail-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 10px 0;
+            color: #495057;
+        }
+        
+        .detail-icon {
+            font-size: 1.2rem;
+        }
+        
+        .blessing-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.5rem;
+            color: #d63384;
+            font-style: italic;
+            margin: 30px 0;
+        }
+        
+        .floral-design {
+            font-size: 2rem;
+            margin-top: 20px;
+        }
+        
+        .message-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
+        
+        .message-content {
+            padding: 40px;
+            text-align: center;
+        }
+        
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            position: absolute;
+            right: 20px;
+            top: 15px;
+            cursor: pointer;
+            z-index: 10;
+        }
+        
+        .close:hover,
+        .close:focus {
+            color: #000;
+            text-decoration: none;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero-title { font-size: 2.5rem; }
+            .surprise-text { font-size: 2rem; }
+            .photo-frame { width: 150px; height: 150px; }
+            .container { padding: 10px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Opening Animation Sequence -->
+    <div class="opening-sequence" id="openingSequence">
+        <div class="cake-instruction" id="cakeInstruction">
+            💨 Tap the cake to blow out the candles! 💨
+        </div>
+        <!-- Cake Animation -->
+        <div class="cake-container" id="cakeContainer" onclick="blowCandles()">
+            <div class="cake">
+                <div class="cake-layer"></div>
+                <div class="candle" id="candle1">
+                    <div class="flame" id="flame1"></div>
+                </div>
+                <div class="candle" id="candle2">
+                    <div class="flame" id="flame2"></div>
+                </div>
+                <div class="candle" id="candle3">
+                    <div class="flame" id="flame3"></div>
+                </div>
+                <div class="candle" id="candle4">
+                    <div class="flame" id="flame4"></div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Romantic Characters -->
+        <div class="characters-container">
+            <div class="character mihir"></div>
+            <div class="character purvi"></div>
+        </div>
+        
+        <!-- Heart Explosion -->
+        <div class="heart-explosion">
+            <div class="heart" style="top: -20px; left: -10px; animation-delay: 0s;"></div>
+            <div class="heart" style="top: -30px; left: 10px; animation-delay: 0.2s;"></div>
+            <div class="heart" style="top: -10px; left: 20px; animation-delay: 0.4s;"></div>
+            <div class="heart" style="top: -25px; left: -20px; animation-delay: 0.6s;"></div>
+        </div>
+    </div>
+    
+    <!-- Birthday Message -->
+    <div class="birthday-message" id="birthdayMessage">
+        <div class="birthday-text">
+            <h1 class="birthday-title">🎉 Happy Birthday My Love! 🎉</h1>
+            <p class="birthday-subtitle">You make every day magical! ✨💖</p>
+            <button class="continue-btn" onclick="showMainWebsite()">Enter Your Special Website! 💖</button>
+        </div>
+    </div>
+    
+
+    
+    <!-- Main Website -->
+    <div class="main-website" id="mainWebsite">
+        <!-- Floating Elements -->
+        <div class="sparkle" style="top: 10%; left: 20%; animation-delay: 0s;"></div>
+        <div class="sparkle" style="top: 30%; right: 25%; animation-delay: 1s;"></div>
+        <div class="sparkle" style="top: 60%; left: 15%; animation-delay: 2s;"></div>
+        <div class="sparkle" style="top: 80%; right: 30%; animation-delay: 0.5s;"></div>
+        
+        <div class="floating-heart" style="top: 15%; left: 10%; animation-delay: 0s;">💖</div>
+        <div class="floating-heart" style="top: 40%; right: 10%; animation-delay: 2s;">💕</div>
+        <div class="floating-heart" style="top: 70%; left: 20%; animation-delay: 4s;">💗</div>
+        
+        <div class="balloon balloon-1"></div>
+        <div class="balloon balloon-2"></div>
+        <div class="balloon balloon-3"></div>
+        
+        <div class="container">
+            <!-- Hero Section -->
+            <div class="hero-section">
+                <div class="fireworks">🎆✨🎇</div>
+                <h1 class="hero-title">Happy Birthday Purvi ❤️</h1>
+                <p style="font-size: 1.2rem; color: #6c757d; margin-top: 20px;">
+                    A magical celebration crafted with love by Mihir
+                </p>
+            </div>
+            
+            <!-- Countdown Timer Section -->
+            <div class="countdown-section">
+                <h2 class="section-title">Countdown to Your Special Day 🎂</h2>
+                <div class="countdown-container">
+                    <div class="time-box">
+                        <div class="time-number" id="days">365</div>
+                        <div class="time-label">Days</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-number" id="hours">12</div>
+                        <div class="time-label">Hours</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-number" id="minutes">30</div>
+                        <div class="time-label">Minutes</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-number" id="seconds">45</div>
+                        <div class="time-label">Seconds</div>
+                    </div>
+                </div>
+                <p style="color: #d63384; font-style: italic; margin-top: 20px;">
+                    "Counting down to celebrate the most beautiful soul - August 23rd!" 💖
+                </p>
+            </div>
+            
+            <!-- Love Letter Section -->
+            <div class="love-letter">
+                <h2 class="letter-title">My Dearest Purvi 💕</h2>
+                <div class="letter-content">
+                    <p>My dearest Purvi, on this magical day that celebrates your birth, my heart overflows with an ocean of love and endless gratitude for having you as the center of my universe. You are not just the sunshine that brightens my darkest days, but the entire constellation that guides my soul through life's beautiful journey. You are the melody that makes my heart sing the sweetest songs, and the dream I never want to wake up from.</p>
+                    <br>
+                    <p>Every single moment with you feels like pure magic - the way you laugh at my silly jokes, how your eyes sparkle when you're excited, the gentle way you hold my hand, and how you make even the most ordinary Tuesday feel like a fairy tale. Your beautiful soul has this incredible power to transform everything around you into something extraordinary. When I'm with you, I feel like I'm living in the most beautiful love story ever written.</p>
+                    <br>
+                    <p>You have this amazing ability to make me fall in love with you all over again, every single day. The way you care for others, your infectious smile, your kind heart, and your beautiful mind - everything about you makes me realize how incredibly lucky I am. You're not just my girlfriend; you're my best friend, my safe haven, my greatest adventure, and my forever person.</p>
+                    <br>
+                    <p>Today, as we celebrate another year of your wonderful existence, I want the whole world to know that you are cherished beyond measure, adored infinitely, and loved with every fiber of my being. May this new year of your life bring you endless joy, countless magical moments, dreams that come true, and all the happiness your beautiful heart can hold.</p>
+                    <br>
+                    <p style="font-weight: 600; color: #d63384;">Happy Birthday, my love, my everything, my forever. Here's to many more years of laughter, adventures, sweet kisses, and the most beautiful love story that continues to unfold with each passing day. You are my always and forever. ✨💕</p>
+                </div>
+            </div>
+            
+            <!-- Interactive Love Story Timeline -->
+            <div class="memories-section">
+                <h2 class="section-title">Our Love Story Timeline 💕</h2>
+                <p style="color: #6c757d; margin-bottom: 30px;">Click on each milestone to reveal our beautiful journey together</p>
+                
+                <div class="timeline-container">
+                    <div class="timeline-line"></div>
+                    
+                    <div class="timeline-item" onclick="revealStory(1)">
+                        <div class="timeline-dot">💫</div>
+                        <div class="timeline-content" id="story1">
+                            <div class="timeline-date">The Beginning</div>
+                            <h3>First Glance ✨</h3>
+                            <p class="timeline-preview">Click to reveal this magical moment...</p>
+                            <div class="timeline-full-story" style="display: none;">
+                                <p>"The moment our eyes met, time stood still. In that single glance, I saw my entire future unfold - a future filled with your beautiful smile, your infectious laughter, and endless love. It was like the universe conspired to bring us together at that perfect moment."</p>
+                                <div class="story-hearts">💖✨💖</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item timeline-right" onclick="revealStory(2)">
+                        <div class="timeline-dot">🌹</div>
+                        <div class="timeline-content" id="story2">
+                            <div class="timeline-date">Chapter 2</div>
+                            <h3>First Conversation 💬</h3>
+                            <p class="timeline-preview">Click to unlock this sweet memory...</p>
+                            <div class="timeline-full-story" style="display: none;">
+                                <p>"Our first conversation lasted hours, but felt like minutes. We talked about everything and nothing, shared dreams and silly jokes. I knew then that I could talk to you forever and never get bored. Your voice became my favorite sound in the world."</p>
+                                <div class="story-hearts">🗣️💕🎵</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" onclick="revealStory(3)">
+                        <div class="timeline-dot">💝</div>
+                        <div class="timeline-content" id="story3">
+                            <div class="timeline-date">The Magic Begins</div>
+                            <h3>First Date 🌟</h3>
+                            <p class="timeline-preview">Click to relive this perfect day...</p>
+                            <div class="timeline-full-story" style="display: none;">
+                                <p>"I was so nervous I could barely eat, but you made me feel so comfortable with your sweet smile and gentle laugh. We walked and talked for hours, and I knew this was just the beginning of something extraordinary. That day, I fell not just for your beauty, but for your beautiful soul."</p>
+                                <div class="story-hearts">🚶‍♂️💕🚶‍♀️</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item timeline-right" onclick="revealStory(4)">
+                        <div class="timeline-dot">💖</div>
+                        <div class="timeline-content" id="story4">
+                            <div class="timeline-date">Heart to Heart</div>
+                            <h3>First "I Love You" 💕</h3>
+                            <p class="timeline-preview">Click to feel this moment again...</p>
+                            <div class="timeline-full-story" style="display: none;">
+                                <p>"The words just tumbled out of my heart before my mind could stop them. 'I love you,' I whispered, and when you smiled and said it back, my world became complete. In that moment, I knew I had found my forever person, my soulmate, my everything."</p>
+                                <div class="story-hearts">💕👫💕</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item" onclick="revealStory(5)">
+                        <div class="timeline-dot">🎂</div>
+                        <div class="timeline-content" id="story5">
+                            <div class="timeline-date">Today</div>
+                            <h3>Your Special Day 🎉</h3>
+                            <p class="timeline-preview">Click to see what today means...</p>
+                            <div class="timeline-full-story" style="display: none;">
+                                <p>"Today we celebrate not just your birthday, but the incredible gift you are to this world and to my life. Every day with you is a celebration, but today is extra special because it marks another year of your beautiful existence. Here's to many more birthdays together, my love!"</p>
+                                <div class="story-hearts">🎂💖🎈</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item timeline-right" onclick="revealStory(6)">
+                        <div class="timeline-dot">💍</div>
+                        <div class="timeline-content" id="story6">
+                            <div class="timeline-date">Our Future</div>
+                            <h3>Forever & Always ✨</h3>
+                            <p class="timeline-preview">Click to see our beautiful future...</p>
+                            <div class="timeline-full-story" style="display: none;">
+                                <p>"This is just the beginning of our love story. I see a future filled with more birthdays, anniversaries, adventures, and endless love. I see us growing old together, still holding hands, still stealing kisses, still madly in love. Our best chapters are yet to be written!"</p>
+                                <div class="story-hearts">🌟💕♾️</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="timeline-completion" id="timelineCompletion" style="display: none;">
+                    <div class="completion-message">
+                        <h3>🎉 You've unlocked our complete love story! 🎉</h3>
+                        <p>Every moment with you has been magical, and the best is yet to come!</p>
+                        <div class="celebration-hearts">💖✨💕✨💖</div>
+                    </div>
+                </div>
+            </div>
+
+             <!-- Interactive Memories Carousel -->
+            <div class="memories-section">
+                <h2 class="section-title">Our Beautiful Journey 📸</h2>
+                <p style="color: #6c757d; margin-bottom: 20px;">Swipe through our precious memories together</p>
+                <div class="carousel-container">
+                    <button class="carousel-btn prev-btn" onclick="changeSlide(-1)">❮</button>
+                    <div class="carousel-wrapper">
+                        <div class="carousel-slide active">
+                            <div class="memory-card">
+                                <div class="memory-icon">💕</div>
+                                <img src="meeting.jpg" alt="First Meeting" class="photo-frame">
+                                <h3>First Meeting</h3>
+                                <p>"The moment I saw you, I knew my life would never be the same"</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="memory-card">
+                                <div class="memory-icon">🌹</div>
+                                <img src="date.jpg" alt="First Date" class="photo-frame">
+                                <h3>First Date</h3>
+                                <p>"Nervous butterflies turned into endless laughter and joy"</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="memory-card">
+                                <div class="memory-icon">💖</div>
+                                <img src="kiss.jpg" alt="First Kiss" class="photo-frame">
+                                <h3>First Kiss</h3>
+                                <p>"Time stopped, and the world disappeared around us"</p>
+                            </div>
+                        </div>
+                        <div class="carousel-slide">
+                            <div class="memory-card">
+                                <div class="memory-icon">🎂</div>
+                                 <img src="today.jpg" alt="today" class="photo-frame">
+                                <h3>Today</h3>
+                                <p>"Celebrating another year of your beautiful existence"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-btn next-btn" onclick="changeSlide(1)">❯</button>
+                </div>
+                <div class="carousel-dots">
+                    <span class="dot active" onclick="currentSlideFunc(1)"></span>
+                    <span class="dot" onclick="currentSlideFunc(2)"></span>
+                    <span class="dot" onclick="currentSlideFunc(3)"></span>
+                    <span class="dot" onclick="currentSlideFunc(4)"></span>
+                </div>
+            </div>
+           
+            
+            
+            <!-- Special Buttons Section -->
+            <div class="special-buttons-section">
+                <h2 class="section-title">Special Surprises Just For You 💖</h2>
+                <div class="buttons-grid">
+                    <button class="special-btn love-btn" onclick="showLoveMessage()">
+                        <span class="btn-icon">💕</span>
+                        <span class="btn-text">Love Letter</span>
+                    </button>
+                    <button class="special-btn promise-btn" onclick="showPromise()">
+                        <span class="btn-icon">🤝</span>
+                        <span class="btn-text">My Promise</span>
+                    </button>
+                    <button class="special-btn future-btn" onclick="showFuture()">
+                        <span class="btn-icon">🌟</span>
+                        <span class="btn-text">Our Future</span>
+                    </button>
+                    <button class="special-btn marriage-btn" onclick="showMarriageCard()">
+                        <span class="btn-icon">💍</span>
+                        <span class="btn-text">Marriage Card</span>
+                    </button>
+
+                    <button class="special-btn surprise-btn" onclick="showSurprise()">
+                        <span class="btn-icon">🎁</span>
+                        <span class="btn-text">Special Gift</span>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Magical Cards Section -->
+            <div class="cards-section">
+                <div class="birthday-card" onclick="flipCard(this)">
+                    <h3 class="card-title">Wish Card 1 🌟</h3>
+                    <p>Click to reveal a special birthday wish!</p>
+                </div>
+                <div class="birthday-card" onclick="flipCard(this)">
+                    <h3 class="card-title">Love Note 💌</h3>
+                    <p>A sweet message waiting for you...</p>
+                </div>
+                <div class="birthday-card" onclick="flipCard(this)">
+                    <h3 class="card-title">Memory Card 🎈</h3>
+                    <p>Our favorite moment together...</p>
+                </div>
+            </div>
+            
+            <!-- Final Surprise Section -->
+            <div class="final-surprise">
+                <div class="surprise-text">
+                    ✨ Forever Yours, Mihir 💕<br>
+                    Happy Birthday Purvi ✨
+                </div>
+                <div style="margin-top: 30px; font-size: 2rem;">
+                    🎆 🎉 💖 🌟 🎂 💕 🎈 ✨
+                </div>
+            </div>
+        </div>
+        
+        <!-- Music Control -->
+        <button class="music-control" onclick="toggleMusic()" id="musicBtn">🎵</button>
+        
+        <!-- Marriage Card Modal -->
+        <div class="modal" id="marriageModal">
+            <div class="modal-content marriage-card">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div class="marriage-card-inner">
+                    <div class="card-header">
+                        <div class="rings">💍✨💍</div>
+                        <h2 class="marriage-title">✨ Wedding Invitation ✨</h2>
+                        <div class="decorative-line"></div>
+                        <div style="margin: 15px 0; font-size: 1.5rem;">🌹💖🌹</div>
+                    </div>
+                    <div class="card-body">
+                        <p class="invitation-text" style="font-size: 1.1rem; color: #d4af37;">Together with our families & the blessings of the Almighty</p>
+                        <div class="couple-names">
+                            <div class="groom-name">Mihir</div>
+                            <div class="wedding-symbol">💕</div>
+                            <div class="bride-name">Purvi</div>
+                        </div>
+                        <p class="wedding-text" style="font-size: 1.1rem; margin: 20px 0;">cordially request the honor of your presence<br>at the celebration of their sacred union in marriage</p>
+                        <div class="wedding-details" style="background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(255, 182, 193, 0.15)); border: 2px solid rgba(212, 175, 55, 0.3);">
+                            <div class="detail-item">
+                                <span class="detail-icon">📅</span>
+                                <span style="font-weight: 500;">Date: When our hearts say "I Do"</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">🏛️</span>
+                                <span style="font-weight: 500;">Venue: Where our love story becomes eternal</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">⏰</span>
+                                <span style="font-weight: 500;">Time: The perfect moment destiny chooses</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">💒</span>
+                                <span style="font-weight: 500;">Ceremony: A celebration of eternal love</span>
+                            </div>
+                        </div>
+                        <div class="blessing-text" style="background: rgba(255, 182, 193, 0.1); padding: 20px; border-radius: 15px; margin: 25px 0;">
+                            "Two hearts becoming one, two souls intertwined forever,<br>
+                            two lives joining in the most beautiful dance of love"
+                        </div>
+                        <div style="font-style: italic; color: #d63384; margin: 20px 0; font-size: 1.1rem;">
+                            "With you, I have found my forever person, my soulmate, my everything"
+                        </div>
+                        <div class="card-footer">
+                            <div class="floral-design" style="font-size: 2.5rem; margin: 20px 0;">🌸🌿✨🌿🌸</div>
+                            <div style="color: #d4af37; font-weight: 500; font-size: 1rem;">
+                                RSVP with your heart full of love and blessings 💕
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Message Modal -->
+        <div class="modal" id="messageModal">
+            <div class="modal-content message-card">
+                <span class="close" onclick="closeModal()">&times;</span>
+                <div class="message-content" id="messageContent">
+                    <!-- Dynamic content will be inserted here -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Candle blowing functionality
+        let candlesBlown = 0;
+        
+        function blowCandles() {
+            if (candlesBlown < 4) {
+                const flame = document.getElementById(`flame${candlesBlown + 1}`);
+                const candle = document.getElementById(`candle${candlesBlown + 1}`);
+                
+                // Blow out flame
+                flame.classList.add('blown');
+                
+                // Add smoke effect
+                const smoke = document.createElement('div');
+                smoke.className = 'smoke';
+                candle.appendChild(smoke);
+                
+                candlesBlown++;
+                
+                // If all candles are blown, show birthday message
+                if (candlesBlown === 4) {
+                    setTimeout(() => {
+                        document.getElementById('openingSequence').style.display = 'none';
+                        document.getElementById('birthdayMessage').style.display = 'flex';
+                    }, 1500);
+                }
+            }
+        }
+        
+        // Show main website directly
+        function showMainWebsite() {
+            document.getElementById('birthdayMessage').style.display = 'none';
+            document.getElementById('mainWebsite').style.display = 'block';
+            document.getElementById('mainWebsite').style.opacity = '1';
+        }
+        
+        // Countdown Timer to Purvi's Birthday (August 23rd)
+        function updateCountdown() {
+            const now = new Date();
+            const currentYear = now.getFullYear();
+            let birthdayDate = new Date(currentYear, 7, 23); // August 23rd (month is 0-indexed)
+            
+            // If birthday has passed this year, set it for next year
+            if (now > birthdayDate) {
+                birthdayDate = new Date(currentYear + 1, 7, 23);
+            }
+            
+            const diff = birthdayDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days;
+            document.getElementById('hours').textContent = hours;
+            document.getElementById('minutes').textContent = minutes;
+            document.getElementById('seconds').textContent = seconds;
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Timeline functionality
+        let storiesRevealed = 0;
+        const totalStories = 6;
+        
+        function revealStory(storyNumber) {
+            const story = document.getElementById(`story${storyNumber}`);
+            const preview = story.querySelector('.timeline-preview');
+            const fullStory = story.querySelector('.timeline-full-story');
+            
+            if (fullStory.style.display === 'none') {
+                // Reveal the story
+                preview.style.display = 'none';
+                fullStory.style.display = 'block';
+                storiesRevealed++;
+                
+                // Add sparkle effect
+                createTimelineSparkles(story);
+                
+                // Check if all stories are revealed
+                if (storiesRevealed === totalStories) {
+                    setTimeout(() => {
+                        document.getElementById('timelineCompletion').style.display = 'block';
+                        createCelebrationEffect();
+                    }, 1000);
+                }
+            } else {
+                // Hide the story
+                preview.style.display = 'block';
+                fullStory.style.display = 'none';
+                storiesRevealed--;
+                
+                // Hide completion if it was showing
+                if (storiesRevealed < totalStories) {
+                    document.getElementById('timelineCompletion').style.display = 'none';
+                }
+            }
+        }
+        
+        function createTimelineSparkles(element) {
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const sparkle = document.createElement('div');
+                    sparkle.innerHTML = '✨';
+                    sparkle.style.position = 'absolute';
+                    sparkle.style.left = Math.random() * 100 + '%';
+                    sparkle.style.top = Math.random() * 100 + '%';
+                    sparkle.style.fontSize = '1.5rem';
+                    sparkle.style.pointerEvents = 'none';
+                    sparkle.style.animation = 'sparkle 2s ease-out forwards';
+                    sparkle.style.zIndex = '20';
+                    element.style.position = 'relative';
+                    element.appendChild(sparkle);
+                    
+                    setTimeout(() => {
+                        sparkle.remove();
+                    }, 2000);
+                }, i * 200);
+            }
+        }
+        
+        function createCelebrationEffect() {
+            const celebration = document.getElementById('timelineCompletion');
+            
+            // Create floating hearts around the completion message
+            for (let i = 0; i < 10; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.innerHTML = ['💖', '💕', '💗', '💝', '✨'][Math.floor(Math.random() * 5)];
+                    heart.style.position = 'absolute';
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.top = '100%';
+                    heart.style.fontSize = '2rem';
+                    heart.style.pointerEvents = 'none';
+                    heart.style.animation = 'floatUp 4s ease-out forwards';
+                    heart.style.zIndex = '25';
+                    celebration.style.position = 'relative';
+                    celebration.appendChild(heart);
+                    
+                    setTimeout(() => {
+                        heart.remove();
+                    }, 4000);
+                }, i * 300);
+            }
+        }
+        
+        // Special button functions
+        function showLoveMessage() {
+            showMessage(`
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 20px;">💕 My Cheesy Love Letter 💕</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 15px;">
+                    My sweetest Purvi, if I had a penny for every time you made me smile, I'd be a millionaire! 💰<br><br>
+                    You're like my favorite song - I never get tired of you and you always make my heart dance! 🎵<br><br>
+                    If you were a vegetable, you'd be a cute-cumber! If you were a fruit, you'd be a fine-apple! 🥒🍍<br><br>
+                    I love you more than pizza, and that's saying A LOT! You're the cheese to my macaroni, the peanut butter to my jelly! 🍕🧀<br><br>
+                    You stole my heart, but I'll let you keep it because you look better with it than I do! 💖<br><br>
+                    I fall for you harder than I fall down the stairs (and that's pretty hard)! 😂<br><br>
+                    You're my favorite notification, my favorite hello, and my hardest goodbye! 📱
+                </p>
+                <p style="font-style: italic; color: #ffd700;">Your cheesiest boyfriend who loves you to the moon and back (and then some more)! 🌙✨</p>
+            `);
+        }
+        
+        function showPromise() {
+            showMessage(`
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 20px;">🤝 My Sacred Promise To You 🤝</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 15px;">
+                    I promise to love you with every beat of my heart, even on days when you don't love yourself.<br>
+                    I promise to be your biggest cheerleader and your softest place to fall.<br>
+                    I promise to make you laugh until your cheeks hurt and wipe away every tear.<br>
+                    I promise to choose you every morning and fall asleep grateful for you every night.<br>
+                    I promise to build dreams with you and turn them into our beautiful reality.<br>
+                    I promise to love you not just for who you are, but for who you're becoming.<br>
+                    I promise to be your partner in all adventures, big and small.<br>
+                    I promise to hold your hand through every season of life.<br>
+                    I promise to love you more today than yesterday, but less than tomorrow.<br>
+                    I promise to be yours completely, forever and always.
+                </p>
+                <p style="font-style: italic; color: #ffd700;">This is my heart's eternal vow to you, my love 💍✨</p>
+            `);
+        }
+        
+        function showFuture() {
+            showMessage(`
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 20px;">🌟 Our Dreamy Future Together 🌟</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 15px;">
+                    I see us waking up every morning in each other's arms, still butterflies after years together.<br>
+                    I see us traveling to Paris, dancing under the Eiffel Tower like in the movies.<br>
+                    I see us building our dream home with a garden where we'll grow old together.<br>
+                    I see us having lazy Sunday mornings with coffee, pancakes, and endless cuddles.<br>
+                    I see us celebrating every birthday, anniversary, and milestone with pure joy.<br>
+                    I see us still holding hands at 80, still stealing kisses when no one's looking.<br>
+                    I see us creating a love story that people will envy and aspire to have.<br>
+                    I see us being each other's greatest love and best friend for life.<br>
+                    I see us proving that fairy tale love really does exist.<br>
+                    I see us writing the most beautiful chapter of forever together.
+                </p>
+                <p style="font-style: italic; color: #ffd700;">Our future is going to be absolutely magical, my love 🌙✨</p>
+            `);
+        }
+        
+
+        
+        function showSurprise() {
+            showMessage(`
+                <h2 style="font-family: 'Dancing Script', cursive; font-size: 2.5rem; margin-bottom: 20px;">🎁 Your Special Birthday Surprise 🎁</h2>
+                <p style="font-size: 1.2rem; line-height: 1.8; margin-bottom: 15px;">
+                    Surprise! Your gift isn't wrapped in paper, but wrapped in all my love! 💕<br><br>
+                    🎈 A lifetime supply of my terrible jokes (you're welcome!)<br>
+                    🍫 Unlimited cuddles and forehead kisses (no expiry date!)<br>
+                    🌹 Daily reminders of how amazing you are<br>
+                    🎵 Personalized serenades (even if I can't sing!)<br>
+                    ☕ Breakfast in bed whenever you want<br>
+                    🎬 Movie marathons with all your favorite rom-coms<br>
+                    🌟 A personal cheerleader for life (that's me!)<br>
+                    💖 My heart, my soul, my everything - all yours forever<br>
+                    🎂 And of course, the most amazing birthday celebrations every year!
+                </p>
+                <div style="font-size: 3rem; margin: 20px 0;">💝🌹💍✨🎈</div>
+                <p style="font-style: italic; color: #ffd700;">The greatest gift is YOU being in my life, but I hope you like your surprise package! 🎉💖</p>
+            `);
+        }
+        
+        function showMarriageCard() {
+            document.getElementById('marriageModal').style.display = 'block';
+        }
+        
+        function showMessage(content) {
+            document.getElementById('messageContent').innerHTML = content;
+            document.getElementById('messageModal').style.display = 'block';
+        }
+        
+        function closeModal() {
+            document.getElementById('marriageModal').style.display = 'none';
+            document.getElementById('messageModal').style.display = 'none';
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const marriageModal = document.getElementById('marriageModal');
+            const messageModal = document.getElementById('messageModal');
+            if (event.target === marriageModal) {
+                marriageModal.style.display = 'none';
+            }
+            if (event.target === messageModal) {
+                messageModal.style.display = 'none';
+            }
+        }
+
+        // Card flip interaction
+        function flipCard(card) {
+            const messages = [
+                "May your birthday be filled with endless joy, laughter, and all the love your heart can hold! 🌟💖",
+                "You are my sunshine, my happiness, and my everything. I love you more than words can express! 💌✨",
+                "Remember our first date? That's when I knew you were the one who would make my life complete! 🎈💕"
+            ];
+            
+            card.style.transform = 'rotateY(180deg)';
+            setTimeout(() => {
+                const randomMessage = messages[Math.floor(Math.random() * messages.length)];
+                card.innerHTML = `<div style="transform: rotateY(180deg);"><h3 class="card-title">💖</h3><p>${randomMessage}</p></div>`;
+            }, 300);
+        }
+        
+        // Music control (visual feedback only)
+        let musicPlaying = true;
+        function toggleMusic() {
+            const btn = document.getElementById('musicBtn');
+            if (musicPlaying) {
+                btn.innerHTML = '🔇';
+                btn.style.background = 'linear-gradient(45deg, #6c757d, #495057)';
+            } else {
+                btn.innerHTML = '🎵';
+                btn.style.background = 'linear-gradient(45deg, #ff6b9d, #4ecdc4)';
+            }
+            musicPlaying = !musicPlaying;
+        }
+        
+        // Create dynamic sparkles
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            document.querySelector('.main-website').appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 3000);
+        }
+        
+        // Generate sparkles continuously
+        setInterval(createSparkle, 2000);
+        
+        // Add click effects
+        document.addEventListener('click', (e) => {
+            const heart = document.createElement('div');
+            heart.innerHTML = '💖';
+            heart.style.position = 'fixed';
+            heart.style.left = e.clientX + '2px';
+            heart.style.top = e.clientY + '2px';
+            heart.style.fontSize = '20px';
+            heart.style.pointerEvents = 'none';
+            heart.style.animation = 'floatUp 2s ease-out forwards';
+            heart.style.zIndex = '1000';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        });
+        let currentSlide = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        
+        function showSlide(n) {
+            slides[currentSlide].classList.remove('active');
+            dots[currentSlide].classList.remove('active');
+            
+            currentSlide = (n + slides.length) % slides.length;
+            
+            slides[currentSlide].classList.add('active');
+            dots[currentSlide].classList.add('active');
+        }
+        
+        function changeSlide(direction) {
+            showSlide(currentSlide + direction);
+        }
+        
+        function currentSlideFunc(n) {
+            showSlide(n - 1);
+        }
+        
+        // Auto-advance carousel
+        setInterval(() => {
+            changeSlide(1);
+        }, 5000);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'973362a5874f6eb8',t:'MTc1NTg3NjM1My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
